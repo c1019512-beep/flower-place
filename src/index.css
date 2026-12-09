@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Gowun Batang", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-accent: "Cormorant Garamond", "Gowun Batang", Georgia, serif;
+
+  --color-ivory: #FAF7F2;
+  --color-paper: #FFFDF9;
+  --color-linen: #F4EFE6;
+  --color-stone-line: #EAE2D7;
+  --color-ink: #3A332E;
+  --color-ink-muted: #72675F;
+  --color-rose-soft: #F2B8C6;
+  --color-rose-deep: #B56576;
+  --color-lavender-soft: #C7B8E6;
+  --color-mint-soft: #A9D6C5;
+  --color-apricot-soft: #F4C3A2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #3A332E;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FAF7F2;
+    color: #3A332E;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B56576;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-latin {
+  font-family: var(--font-accent);
+}
+
+/* Subtle cold-press watercolor paper feel */
+.paper-surface {
+  background-color: #FFFDF9;
+  background-image:
+    radial-gradient(circle at 18% 16%, rgba(242, 184, 198, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 84% 22%, rgba(199, 184, 230, 0.08) 0%, transparent 44%),
+    radial-gradient(circle at 76% 84%, rgba(169, 214, 197, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 22% 86%, rgba(244, 195, 162, 0.08) 0%, transparent 45%);
+}
+
+/* Custom range slider for calm audio volume */
+input[type="range"].calm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #EAE2D7;
+  outline: none;
+}
+
+input[type="range"].calm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #B56576;
+  border: 3px solid #FFFDF9;
+  box-shadow: 0 2px 6px rgba(58, 51, 46, 0.18);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].calm-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].calm-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #B56576;
+  border: 3px solid #FFFDF9;
+  box-shadow: 0 2px 6px rgba(58, 51, 46, 0.18);
+  cursor: pointer;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#FAF7F2"/>
+  <circle cx="256" cy="256" r="196" fill="#F2B8C6" fill-opacity="0.16"/>
+  <circle cx="220" cy="228" r="126" fill="#F4C3A2" fill-opacity="0.14"/>
+  <circle cx="294" cy="288" r="118" fill="#C7B8E6" fill-opacity="0.14"/>
+  <g transform="translate(256 256)">
+    <g transform="rotate(0)">
+      <path d="M0 -18 C-34 -56 -44 -128 -8 -144 C-2 -130 2 -130 8 -144 C44 -128 34 -56 0 -18 Z" fill="#F2B8C6" fill-opacity="0.88" stroke="#C98798" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g transform="rotate(72)">
+      <path d="M0 -18 C-34 -56 -44 -128 -8 -144 C-2 -130 2 -130 8 -144 C44 -128 34 -56 0 -18 Z" fill="#F4C3A2" fill-opacity="0.84" stroke="#CE9675" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g transform="rotate(144)">
+      <path d="M0 -18 C-34 -56 -44 -128 -8 -144 C-2 -130 2 -130 8 -144 C44 -128 34 -56 0 -18 Z" fill="#F2B8C6" fill-opacity="0.86" stroke="#C98798" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g transform="rotate(216)">
+      <path d="M0 -18 C-34 -56 -44 -128 -8 -144 C-2 -130 2 -130 8 -144 C44 -128 34 -56 0 -18 Z" fill="#C7B8E6" fill-opacity="0.82" stroke="#9B8ABB" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g transform="rotate(288)">
+      <path d="M0 -18 C-34 -56 -44 -128 -8 -144 C-2 -130 2 -130 8 -144 C44 -128 34 -56 0 -18 Z" fill="#A9D6C5" fill-opacity="0.82" stroke="#79A997" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <circle cx="0" cy="0" r="28" fill="#F4DFA2" stroke="#C9A860" stroke-width="4"/>
+    <circle cx="-7" cy="-6" r="4" fill="#B88E46"/>
+    <circle cx="8" cy="-4" r="3.5" fill="#B88E46"/>
+    <circle cx="0" cy="8" r="4" fill="#B88E46"/>
+  </g>
+</svg>
