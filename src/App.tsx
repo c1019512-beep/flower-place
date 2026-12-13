@@ -92,7 +92,7 @@ export default function App() {
   );
 
   // UI overlays
-  const [messageExpanded, setMessageExpanded] = useState<boolean>(true);
+  const [messageExpanded, setMessageExpanded] = useState<boolean>(false);
   const [saveModalOpen, setSaveModalOpen] = useState<boolean>(false);
   const [aboutModalOpen, setAboutModalOpen] = useState<boolean>(false);
   const [clearConfirmOpen, setClearConfirmOpen] = useState<boolean>(false);
@@ -101,7 +101,7 @@ export default function App() {
     dateLabel: string;
     note?: string;
   } | null>(null);
-  const [canvasRatio, setCanvasRatio] = useState<number>(1);
+  const canvasRatio = 9 / 16;
 
   // Gentle toast feedback
   const [toast, setToast] = useState<string | null>(null);
@@ -322,11 +322,63 @@ export default function App() {
   const activeDensitySpec =
     DENSITY_LEVELS.find((d) => d.id === density) ?? DENSITY_LEVELS[1];
 
+  const renderFlowerPicker = (compact: boolean) => (
+    <div className={compact ? 'space-y-1.5' : 'space-y-3'}>
+      <div className="flex items-center justify-between gap-2 text-xs text-[#72675F]">
+        <span className="font-semibold text-[#3A332E]">꽃 선택</span>
+        <span className="font-medium text-[#8E4A59]">
+          {toolMode === 'eraser' ? '지우개 사용 중' : FLOWER_TYPES.find((f) => f.id === selectedFlower)?.name + ' 선택됨'}
+        </span>
+      </div>
+      <div className={compact ? 'grid grid-cols-3 min-[360px]:grid-cols-6 gap-1' : 'grid grid-cols-3 gap-2'}
+        role="radiogroup" aria-label="꽃 종류 6종 선택">
+        {FLOWER_TYPES.map((flower) => {
+          const active = selectedFlower === flower.id && toolMode === 'bloom';
+          return (
+            <button key={flower.id} type="button" role="radio" aria-checked={active}
+              onClick={() => {setSelectedFlower(flower.id); setToolMode('bloom');}}
+              className={`relative touch-manipulation min-w-0 min-h-[60px] rounded-xl border-2 flex flex-col items-center justify-center gap-0.5 transition-colors ${compact ? 'px-0.5 py-1' : 'px-2 py-2.5 min-h-[90px]'} ${active ? 'border-[#B56576] bg-[#F9E7EC] text-[#713D4A]' : 'border-[#EFE8DE] bg-[#FAF7F2] text-[#5E544D]'}`}>
+              <FlowerIcon type={flower.id} colorId={selectedColor} className={compact ? 'w-8 h-8' : 'w-11 h-11'} />
+              <span className={compact ? 'text-[11px] font-semibold leading-tight text-center break-keep' : 'text-sm font-medium'}>{flower.name}</span>
+              {active && <span aria-hidden="true" className="absolute top-0.5 right-1 text-[10px] leading-none text-[#8E4A59]">✓</span>}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  const renderColorPicker = (compact: boolean) => (
+    <div className={compact ? 'space-y-1' : 'space-y-3'}>
+      <div className="flex items-center justify-between gap-2 text-xs text-[#72675F]">
+        <span className="font-semibold text-[#3A332E]">색 선택</span>
+        <span>{activeColorSpec.name}</span>
+      </div>
+      <div className={compact ? 'grid grid-cols-4 min-[480px]:grid-cols-8 gap-1' : 'grid grid-cols-4 gap-2.5'}
+        role="radiogroup" aria-label="파스텔 색상 8종 선택">
+        {PASTEL_COLORS.map((color) => {
+          const active = selectedColor === color.id;
+          return (
+            <button key={color.id} type="button" role="radio" aria-checked={active} aria-label={color.name} title={color.name}
+              onClick={() => {setSelectedColor(color.id); setToolMode('bloom');}}
+              className={`touch-manipulation min-w-0 min-h-[44px] rounded-xl border-2 flex items-center justify-center gap-1 transition-colors ${compact ? 'px-0.5 flex-row min-[480px]:flex-col' : 'p-1.5 flex-col'} ${active ? 'border-[#8E4A59] bg-[#FAF7F2]' : 'border-transparent hover:bg-[#FAF7F2]'}`}>
+              <span aria-hidden="true" className={`${compact ? 'w-6 h-6' : 'w-9 h-9'} shrink-0 rounded-full border shadow-inner flex items-center justify-center`}
+                style={{background: `radial-gradient(circle at 35% 35%, ${color.light}, ${color.base})`, borderColor: color.border}}>
+                {active && <span className="text-[#3A332E] text-xs font-bold">✓</span>}
+              </span>
+              <span className="text-[10px] text-[#5E544D] leading-tight break-keep">{color.name.split(' ')[0]}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-dvh flex flex-col bg-[#FAF7F2] text-[#3A332E]">
       {/* Top Bar: strict 3-zone contract, compact height for mobile sticky <= 15% cap */}
       <header className="sticky top-0 z-30 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#EAE2D7]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3 lg:gap-8">
           {/* Zone 1: Single wordmark */}
           <button
             type="button"
@@ -339,7 +391,7 @@ export default function App() {
           {/* Zone 2: Clean single-line text nav links (desktop/tablet) */}
           <nav
             aria-label="주요 메뉴"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#6D625A]"
+            className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#6D625A]"
           >
             <button
               type="button"
@@ -394,7 +446,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 md:pb-10">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-6 pb-24 lg:pb-10">
         {activeTab === 'garden' ? (
           <div className="space-y-4 sm:space-y-5">
             {/* Poetic subtitle & unboxed metadata header */}
@@ -429,8 +481,14 @@ export default function App() {
                   onToggle={() => setMessageExpanded((v) => !v)}
                 />
 
-                {/* Interactive Watercolor Canvas */}
-                <div className="h-[52dvh] min-h-[340px] sm:h-[58dvh] lg:h-[620px]">
+                {/* Mobile: keep the flower and color tools within reach while painting. */}
+                <div className="lg:hidden sticky top-14 z-20 rounded-2xl border border-[#EAE2D7] bg-[#FFFDF9]/98 p-2 shadow-sm space-y-2">
+                  {renderFlowerPicker(true)}
+                  {renderColorPicker(true)}
+                </div>
+
+                {/* Portrait 9:16 garden, also used by the exported image. */}
+                <div className="w-full max-w-[480px] mx-auto aspect-[9/16]">
                   <FlowerCanvas
                     flowers={flowers}
                     selectedFlower={selectedFlower}
@@ -439,7 +497,6 @@ export default function App() {
                     toolMode={toolMode}
                     onAddFlowers={handleAddFlowers}
                     onEraseAt={handleEraseAt}
-                    onCanvasRatioChange={setCanvasRatio}
                   />
                 </div>
 
@@ -521,108 +578,12 @@ export default function App() {
                 aria-label="꽃과 색감 도구함"
                 className="lg:col-span-4 rounded-3xl border border-[#EAE2D7] bg-[#FFFDF9] p-5 sm:p-6 space-y-6"
               >
-                {/* 1. 6 Flower Types */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-[#72675F]">
-                    <span className="font-medium text-[#3A332E]">꽃 선택</span>
-                    <span>
-                      {FLOWER_TYPES.find((f) => f.id === selectedFlower)?.subLabel}
-                    </span>
-                  </div>
-                  <div
-                    className="grid grid-cols-3 gap-2"
-                    role="radiogroup"
-                    aria-label="꽃 종류 6종 선택"
-                  >
-                    {FLOWER_TYPES.map((flower) => {
-                      const active = selectedFlower === flower.id && toolMode === 'bloom';
-                      return (
-                        <button
-                          key={flower.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          onClick={() => {
-                            setSelectedFlower(flower.id);
-                            setToolMode('bloom');
-                          }}
-                          className={`min-h-[68px] px-2 py-2.5 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition-all ${
-                            active
-                              ? 'border-[#C97F93] bg-[#FBF4F6] text-[#3A332E]'
-                              : 'border-[#EFE8DE] bg-[#FAF7F2]/60 text-[#5E544D] hover:bg-[#F5EFE7]'
-                          }`}
-                        >
-                          <FlowerIcon
-                            type={flower.id}
-                            colorId={selectedColor}
-                            className="w-7 h-7"
-                          />
-                          <span className="text-xs font-medium whitespace-nowrap">
-                            {flower.name}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="hidden lg:block space-y-6">
+                  {renderFlowerPicker(false)}
+                  <div className="border-t border-[#F0E9DF]" />
+                  {renderColorPicker(false)}
+                  <div className="border-t border-[#F0E9DF]" />
                 </div>
-
-                <div className="border-t border-[#F0E9DF]" />
-
-                {/* 2. 8 Pastel Watercolor Pigments */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-[#72675F]">
-                    <span className="font-medium text-[#3A332E]">파스텔 색감</span>
-                    <span>{activeColorSpec.name}</span>
-                  </div>
-                  <div
-                    className="grid grid-cols-4 gap-2.5"
-                    role="radiogroup"
-                    aria-label="파스텔 색상 8종 선택"
-                  >
-                    {PASTEL_COLORS.map((color) => {
-                      const active = selectedColor === color.id;
-                      return (
-                        <button
-                          key={color.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          aria-label={color.name}
-                          title={color.name}
-                          onClick={() => {
-                            setSelectedColor(color.id);
-                            setToolMode('bloom');
-                          }}
-                          className={`min-h-[48px] rounded-2xl border flex flex-col items-center justify-center gap-1 p-1.5 transition-all ${
-                            active
-                              ? 'border-[#3A332E] bg-[#FAF7F2]'
-                              : 'border-transparent hover:bg-[#FAF7F2]'
-                          }`}
-                        >
-                          <span
-                            className="w-7 h-7 rounded-full border shadow-inner flex items-center justify-center"
-                            style={{
-                              background: `radial-gradient(circle at 35% 35%, ${color.light}, ${color.base})`,
-                              borderColor: color.border,
-                            }}
-                          >
-                            {active && (
-                              <span
-                                aria-hidden="true"
-                                className="w-2 h-2 rounded-full bg-[#3A332E]/75"
-                              />
-                            )}
-                          </span>
-                          <span className="text-[11px] text-[#5E544D] truncate max-w-full">
-                            {color.name.split(' ')[0]}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="border-t border-[#F0E9DF]" />
 
                 {/* 3. 3 Density Levels */}
                 <div className="space-y-2.5">
@@ -688,7 +649,7 @@ export default function App() {
         )}
 
         {/* Quiet Mobile Rest-Space Notice & Attribution */}
-        <div className="md:hidden mt-8 pt-5 border-t border-[#EAE2D7] space-y-3 text-center">
+        <div className="lg:hidden mt-8 pt-5 border-t border-[#EAE2D7] space-y-3 text-center">
           <p className="text-[11px] text-[#72675F] leading-relaxed">
             꽃자리는 심리 치료나 진단을 대신하지 않는 일상 속 마음 쉼터입니다.
             <br />
@@ -702,7 +663,7 @@ export default function App() {
       </main>
 
       {/* Quiet Honest Footer */}
-      <footer className="hidden md:block border-t border-[#EAE2D7] bg-[#FAF7F2]">
+      <footer className="hidden lg:block border-t border-[#EAE2D7] bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-[#72675F]">
           <p className="leading-relaxed">
             꽃자리는 심리 치료나 진단을 대신하지 않는 일상 속 마음 쉼터입니다. 개인정보를 수집하지 않으며 기록은 브라우저에만 저장됩니다.
@@ -717,7 +678,7 @@ export default function App() {
       {/* Mobile Fixed Bottom Navigation Bar (56px height; total sticky <= 14%) */}
       <nav
         aria-label="모바일 하단 메뉴"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FFFDF9]/92 backdrop-blur-md border-t border-[#EAE2D7] pb-safe"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FFFDF9]/92 backdrop-blur-md border-t border-[#EAE2D7] pb-safe"
       >
         <div className="grid grid-cols-4 h-14 items-center">
           <button
