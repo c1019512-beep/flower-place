@@ -733,7 +733,7 @@ export function renderGardenCanvas(
   }
 }
 
-/** Generate high-resolution keepsake PNG Blob (1800x2400 or 2000x2000) */
+/** Generate high-resolution keepsake PNG Blob, including 1800x3200 portrait */
 export async function exportGardenToPngBlob(params: {
   flowers: FlowerItem[];
   dateLabel: string;
@@ -744,7 +744,7 @@ export async function exportGardenToPngBlob(params: {
   const {flowers, dateLabel, note, includeStamp = true, aspectRatio = 3 / 4} = params;
 
   const exportWidth = 1800;
-  const clampedRatio = Math.max(0.65, Math.min(1.45, aspectRatio));
+  const clampedRatio = Math.max(9 / 16, Math.min(1.45, aspectRatio));
   const exportHeight = Math.round(exportWidth / clampedRatio);
 
   const canvas = document.createElement('canvas');
